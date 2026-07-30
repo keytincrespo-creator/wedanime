@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Otaku & Séries (Blog)</title>
+    <style>
+        /* Paleta de Cores: Roxo Mais Escuro e Elegante */
+        :root {
+            --bg-body: #f3e8ff;
+            --bg-pattern-color: #d8b4fe;
+            --bg-container: #ffffff;
+            --bg-header: linear-gradient(135deg, #4a1272, #6b21a8);
+            --text-main: #2e1065;
+            --text-header: #ffffff;
+            --text-muted: #6b7280;
+            --accent-purple: #7e22ce;
+            --border-color: #c084fc;
+            --shadow-color: rgba(126, 34, 206, 0.2);
+            --button-bg: #faf5ff;
+            --button-hover: #f3e8ff;
+            --badge-bg: #a855f7;
+            --badge-text: #ffffff;
+            --card-aside-bg: #f3e8ff;
+        }
+
+        /* Modo Escuro */
+        [data-theme="dark"] {
+            --bg-body: #0f0716;
+            --bg-pattern-color: rgba(168, 85, 247, 0.15);
+            --bg-container: #1e0a2d;
+            --bg-header: linear-gradient(135deg, #2e1065, #581c87);
+            --text-main: #f3e8ff;
+            --text-header: #ffffff;
+            --text-muted: #a78bfa;
+            --accent-purple: #c084fc;
+            --border-color: #581c87;
+            --shadow-color: rgba(0, 0, 0, 0.6);
+            --button-bg: #2e1065;
+            --button-hover: #3b0764;
+            --badge-bg: #9333ea;
+            --badge-text: #ffffff;
+            --card-aside-bg: #2b0e4a;
+        }
+
+        /* Reset Geral */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(var(--bg-pattern-color) 18%, transparent 19%);
+            background-size: 22px 22px;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .version-badge {
+            background: linear-gradient(135deg, #6b21a8, #7e22ce);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .theme-toggle {
+            background-color: var(--bg-container);
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Cabeçalho Principal */
+        header {
+            background: var(--bg-header);
+            color: var(--text-header);
+            text-align: center;
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto 25px auto;
+            padding: 35px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            border: 2px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Container do Blog */
+        .blog-container {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Cards do Feed Central */
+        article {
+            background: var(--bg-container);
+            padding: 24px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 6px 18px var(--shadow-color);
+            transition: transform 0.2s ease;
+        }
+
+        article:hover {
+            transform: translateY(-2px);
+        }
+
+        .post-header-box {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 8px var(--shadow-color);
+            flex-shrink: 0;
+        }
+
+        .post-content {
+            flex: 1;
+        }
+
+        article h2 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .badge-new {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .artigo-autor {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Reações e Comentários */
+        .reactions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .reactions button {
+            background-color: var(--button-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .reactions button:hover {
+            background-color: var(--button-hover);
+        }
+
+        .comments-section {
+            background: var(--button-bg);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 15px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .comments-list {
+            margin-bottom: 12px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            background: var(--bg-container);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .comment-form input, .comment-form textarea {
+            background-color: var(--bg-container);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .comment-form button {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #6b21a8, #7e22ce);
+            color: #ffffff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* LADO DIREITO (BARRA LATERAL / ASIDE) ORGANIZADO E FIXO */
+        aside {
+            position: sticky;
+            top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .aside-card {
+            background: var(--bg-container);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 4px 14px var(--shadow-color);
+        }
+
+        .aside-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .aside-card p {
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6b21a8, #a855f7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .aside-list {
+            list-style: none;
+        }
+
+        .aside-list li {
+            font-size: 0.9rem;
+            padding: 8px 10px;
+            background: var(--card-aside-bg);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .aside-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-pill {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* Responsividade */
+        @media (max-width: 880px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                position: static;
+            }
+
+            .post-header-box {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            img {
+                width: 100%;
+                height: 200px;
+            }
+
+            .reactions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span class="version-badge">NOVA ATUALIZAÇÃO 💜</span>
+        <button class="theme-toggle" id="toggleTheme">🌓 Modo Escuro</button>
+    </div>
+
+    <header>
+        <h1>Mundo Otaku & Séries (Blog)</h1>
+        <p>Vou compartilhar conhecimentos sobre animes e séries</p>
+    </header>
+
+    <div class="blog-container">
+        <main>
+
+            <article>
+                <div class="post-header-box">
+                    <img src="imagem1.png" alt="Ilustração de Attack on Titan">
+                    <div class="post-content">
+                        <h2>Attack on Titan: O meu anime favorito! <span class="badge-new">DESTAQUE</span></h2>
+                        <p class="artigo-autor">Por: Keytin Shadday Díaz Crespo</p>
+                        <p>Como vocês já viram no post anterior do blog, eu já comentei e trouxe detalhes sobre a história de <strong>Attack on Titan (Shingeki no Kyojin)</strong>. Por isso não vou me estender muito aqui, mas não podia deixar de reforçar que este é disparadamente o meu anime favorito de todos!</p>
+                        <p>Se vocês quiserem saber mais sobre curiosidades, teorias da história ou análises de episódios específicos, é só deixar aqui nos comentários o que querem ver!</p>
+                    </div>
+                </div>
+
+                <div class="reactions">
+                    <button class="like-btn">❤️ <span>0</span></button>
+                    <button class="like-btn">👍 <span>0</span></button>
+                    <button class="like-btn">👎 <span>0</span></button>
+                    <button class="toggle-comments-btn">💬 Comentários (<span class="comment-count">0</span>)</button>
+                </div>
+
+                <div class="comments-section" style="display: none;">
+                    <div class="comments-list"></div>
+                    <form class="comment-form" onsubmit="adicionarComentario(event, this)">
+                        <input type="text" placeholder="Seu nome..." required>
+                        <textarea placeholder="Quer saber mais sobre Attack on Titan? Pede nos comentários!" rows="2" required></textarea>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </article>
+
+            <article>
+                <div class="post-header-box">
+                    <img src="imagem2.png" alt="Ilustração de Solo Leveling">
+                    <div class="post-content">
+                        <h2>Solo Leveling: A ascensão do caçador mais fraco! <span class="badge-new">NOVO</span></h2>
+                        <p class="artigo-autor">Por: Keytin Shadday Díaz Crespo</p>
+                        <p>Se tem um anime que dominou todas as conversas recentemente, esse anime é <strong>Solo Leveling</strong>! Originado de uma webtoon sul-coreana extremamente popular, a adaptação para anime superou todas as expectativas com cenas de lutas inacreditáveis e uma trilha sonora marcante.</p>
+                        <p>A trama acompanha Sung Jin-woo, um caçador de nível E conhecido como o "mais fraco de todos". Após ser deixado para trás em uma dungeon dupla mortal, ele ganha uma habilidade única: a capacidade de evoluir e subir de nível como em um jogo RPG. Acompanhar a evolução dele até se transformar em um monstro de poder é uma experiência eletrizante!</p>
+                    </div>
+                </div>
+
+                <div class="reactions">
+                    <button class="like-btn">❤️ <span>0</span></button>
+                    <button class="like-btn">👍 <span>0</span></button>
+                    <button class="like-btn">👎 <span>0</span></button>
+                    <button class="toggle-comments-btn">💬 Comentários (<span class="comment-count">0</span>)</button>
+                </div>
+
+                <div class="comments-section" style="display: none;">
+                    <div class="comments-list"></div>
+                    <form class="comment-form" onsubmit="adicionarComentario(event, this)">
+                        <input type="text" placeholder="Seu nome..." required>
+                        <textarea placeholder="O que achou de Solo Leveling?" rows="2" required></textarea>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </article>
+
+            <article>
+                <div class="post-header-box">
+                    <img src="imagem3.png" alt="Ilustração de Jujutsu Kaisen">
+                    <div class="post-content">
+                        <h2>Jujutsu Kaisen: Feitiçaria, maldições e batalhas insanas <span class="badge-new">EM ALTA</span></h2>
+                        <p class="artigo-autor">Por: Keytin Shadday Díaz Crespo</p>
+                        <p>Outro gigante moderno que merece destaque total no blog é <strong>Jujutsu Kaisen</strong>! A obra criada por Gege Akutami conquistou o mundo ao apresentar um sistema de energia amaldiçoada super detalhado e personagens extremamente cativantes.</p>
+                        <p>A história segue Yuji Itadori, um jovem com capacidades físicas incríveis que acaba engolindo um objeto amaldiçoado de classe especial para salvar seus amigos: o dedo de Ryomen Sukuna, o Rei das Maldições. A partir disso, ele é introduzido ao mundo dos feiticeiros Jujutsu ao lado de Satoru Gojo em lutas cheias de estratégia e impacto visual.</p>
+                    </div>
+                </div>
+
+                <div class="reactions">
+                    <button class="like-btn">❤️ <span>0</span></button>
+                    <button class="like-btn">👍 <span>0</span></button>
+                    <button class="like-btn">👎 <span>0</span></button>
+                    <button class="toggle-comments-btn">💬 Comentários (<span class="comment-count">0</span>)</button>
+                </div>
+
+                <div class="comments-section" style="display: none;">
+                    <div class="comments-list"></div>
+                    <form class="comment-form" onsubmit="adicionarComentario(event, this)">
+                        <input type="text" placeholder="Seu nome..." required>
+                        <textarea placeholder="Escreva seu comentário aqui..." rows="2" required></textarea>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </article>
+
+            <article>
+                <div class="post-header-box">
+                    <img src="imagem4.png" alt="Ilustração de Wandinha">
+                    <div class="post-content">
+                        <h2>Wandinha (Wednesday): Mistérios na Escola Nunca Mais e a nova temporada! <span class="badge-new">SÉRIE</span></h2>
+                        <p class="artigo-autor">Por: Keytin Shadday Díaz Crespo</p>
+                        <p>Substituindo nossas antigas indicações de séries, hoje vamos falar de <strong>Wandinha (Wednesday)</strong>! A série da Netflix focada na icônica filha da Família Addams virou um verdadeiro fenômeno global com seu humor ácido e investigações góticas.</p>
+                        <p>A primeira temporada acompanha Wandinha tentando dominar suas habilidades psíquicas enquanto investiga uma onda de assassinatos na Escola Nunca Mais. E as novidades não param por aí: com a <strong>nova temporada vindo aí</strong>, a promessa é de ainda mais mistérios e novos monstros! Fiquem atentos para maratonar assim que sair!</p>
+                    </div>
+                </div>
+
+                <div class="reactions">
+                    <button class="like-btn">❤️ <span>0</span></button>
+                    <button class="like-btn">👍 <span>0</span></button>
+                    <button class="like-btn">👎 <span>0</span></button>
+                    <button class="toggle-comments-btn">💬 Comentários (<span class="comment-count">0</span>)</button>
+                </div>
+
+                <div class="comments-section" style="display: none;">
+                    <div class="comments-list"></div>
+                    <form class="comment-form" onsubmit="adicionarComentario(event, this)">
+                        <input type="text" placeholder="Seu nome..." required>
+                        <textarea placeholder="Ansiosos para a nova temporada de Wandinha?" rows="2" required></textarea>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </article>
+
+        </main>
+
+        <aside>
+            <div class="aside-card">
+                <h3>👑 Criadora do Blog</h3>
+                <div class="author-box">
+                    <div class="author-avatar">KS</div>
+                    <div>
+                        <strong>Keytin Shadday</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Autora & Apaixonada por Animes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aside-card">
+                <h3>📖 Sobre o Espaço</h3>
+                <p>Seja bem-vindo ao <strong>Mundo Otaku & Séries</strong>! Um espaço dedicado a novidades, análises e teorias dos melhores animes e produções da atualidade.</p>
+            </div>
+
+            <div class="aside-card">
+                <h3>⭐ O que Assistir?</h3>
+                <ul class="aside-list">
+                    <li><span>Attack on Titan</span> <span class="tag-pill">Favorito</span></li>
+                    <li><span>Solo Leveling</span> <span class="tag-pill">Ação</span></li>
+                    <li><span>Jujutsu Kaisen</span> <span class="tag-pill">Luta</span></li>
+                    <li><span>Wandinha (T2)</span> <span class="tag-pill">Mistério</span></li>
+                </ul>
+            </div>
+
+            <div class="aside-card">
+                <h3>📌 Categorias</h3>
+                <ul class="aside-list">
+                    <li><span>Animes Shonen</span> <span>🔥</span></li>
+                    <li><span>Séries & Feitiçaria</span> <span>🔮</span></li>
+                    <li><span>Novas Temporadas</span> <span>📺</span></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Botões de Curtir
+        document.querySelectorAll(".like-btn").forEach(function(botao){
+            let curtiu = false;
+            botao.addEventListener("click", function(){
+                let texto = botao.querySelector("span");
+                if (!curtiu){
+                    texto.textContent++;
+                    curtiu = true;
+                } else {
+                    texto.textContent--;
+                    curtiu = false;
+                }
+            });
+        });
+
+        // Alternar visualização dos comentários
+        document.querySelectorAll(".toggle-comments-btn").forEach(function(botao) {
+            botao.addEventListener("click", function() {
+                const artigo = botao.closest("article");
+                const caixaComentarios = artigo.querySelector(".comments-section");
+                caixaComentarios.style.display = (caixaComentarios.style.display === "none") ? "block" : "none";
+            });
+        });
+
+        // Adicionar comentário
+        function adicionarComentario(event, formulario) {
+            event.preventDefault(); 
+            const inputs = formulario.querySelectorAll("input, textarea");
+            const nome = inputs[0].value;
+            const texto = inputs[1].value;
+
+            const artigo = formulario.closest("article");
+            const listaComentarios = artigo.querySelector(".comments-list");
+            const contadorTexto = artigo.querySelector(".comment-count");
+
+            const novoComentario = document.createElement("div");
+            novoComentario.classList.add("comment-item");
+            novoComentario.innerHTML = `<strong>${nome}:</strong> <span>${texto}</span>`;
+
+            listaComentarios.appendChild(novoComentario);
+            contadorTexto.textContent = parseInt(contadorTexto.textContent) + 1;
+            formulario.reset();
+        }
+
+        // Alternar Modo Escuro / Claro
+        const toggleBtn = document.getElementById("toggleTheme");
+        toggleBtn.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            if (currentTheme === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                toggleBtn.textContent = "🌓 Modo Escuro";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                toggleBtn.textContent = "☀️ Modo Claro";
+            }
+        });
+    </script>
+</body>
+</html>
